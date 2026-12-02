@@ -8,6 +8,7 @@ import React, {
 } from "react";
 
 import Link from "next/link";
+import MatchReview from "./match-review";
 import { createClient } from "@/lib/supabase/client";
 
 type Inquiry = {
@@ -589,6 +590,8 @@ export default function AdminPage() {
           />
 
         </section>
+
+        <MatchReview inquiries={inquiries} />
 
         {/* PIPELINE */}
 
