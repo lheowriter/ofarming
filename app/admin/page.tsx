@@ -9,6 +9,7 @@ import React, {
 
 import Link from "next/link";
 import InquiryVerification from "./inquiry-verification";
+import { SupplierImport, SupplierSources } from "./supplier-import";
 import MatchReview from "./match-review";
 import { createClient } from "@/lib/supabase/client";
 
@@ -592,6 +593,8 @@ export default function AdminPage() {
 
         </section>
 
+        <SupplierImport supabase={supabase} onImported={loadInquiries} />
+
         <MatchReview inquiries={inquiries} supabase={supabase} />
 
         {/* PIPELINE */}
@@ -844,6 +847,10 @@ export default function AdminPage() {
                 value={selected.notes}
               />
             </div>
+
+            {selected.type === "Seller" && (
+              <SupplierSources key={selected.id} inquiryId={String(selected.id)} supabase={supabase} />
+            )}
 
             <InquiryVerification key={selected.id} inquiryId={String(selected.id)} supabase={supabase} />
 

@@ -17,7 +17,8 @@ type Inquiry = {
 };
 
 export function normalizeProduct(value: string | null | undefined) {
-  return (value ?? "").normalize("NFKC").toLowerCase().replace(/[\s-]+/g, "");
+  const normalized = (value ?? "").normalize("NFKC").toLowerCase().replace(/[\s-]+/g, "");
+  return normalized === "en59010ppmdiesel" ? "en59010ppm" : normalized;
 }
 
 const inactiveStages = new Set(["active deal", "closed", "dead"]);
@@ -33,7 +34,8 @@ export default function MatchReview({ inquiries, supabase }: {
   const buyer = buyers.find((item) => String(item.id) === buyerId);
   const product = normalizeProduct(buyer?.product);
   const candidates = product
-    ? open.filter((item) => item.type === "Seller" && normalizeProduct(item.product) === product)
+    ? open.filter((item) => item.type === "Seller"
+        && (item.product ?? "").split(",").some((value) => normalizeProduct(value) === product))
     : [];
 
   return (
