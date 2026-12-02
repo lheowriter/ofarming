@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import type { createClient } from "@/lib/supabase/client";
+import { volumeFlag } from "./match-flags";
+import MatchVerification from "./match-verification";
 
 type Inquiry = {
   id: string;
@@ -19,11 +22,15 @@ export function normalizeProduct(value: string | null | undefined) {
 
 const inactiveStages = new Set(["active deal", "closed", "dead"]);
 
-export default function MatchReview({ inquiries }: { inquiries: readonly Inquiry[] }) {
+export default function MatchReview({ inquiries, supabase }: {
+  inquiries: readonly Inquiry[];
+  supabase: ReturnType<typeof createClient>;
+}) {
   const [buyerId, setBuyerId] = useState("");
+  const [openSupplierIds, setOpenSupplierIds] = useState<string[]>([]);
   const open = inquiries.filter((item) => !inactiveStages.has(item.status?.trim().toLowerCase()));
   const buyers = open.filter((item) => item.type === "Buyer");
-  const buyer = buyers.find((item) => item.id === buyerId);
+  const buyer = buyers.find((item) => String(item.id) === buyerId);
   const product = normalizeProduct(buyer?.product);
   const candidates = product
     ? open.filter((item) => item.type === "Seller" && normalizeProduct(item.product) === product)
@@ -43,12 +50,15 @@ export default function MatchReview({ inquiries }: { inquiries: readonly Inquiry
           <select
             className="mt-2 min-h-11 w-full rounded-lg border border-green-300 bg-white px-3"
             value={buyer?.id ?? ""}
-            onChange={(event) => setBuyerId(event.target.value)}
+            onChange={(event) => {
+              setBuyerId(event.target.value);
+              setOpenSupplierIds([]);
+            }}
           >
             <option value="">Choose a buyer inquiry</option>
             {buyers.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.company || "Unnamed company"} · {item.product || "Product missing"} · {item.id.slice(0, 8)}
+                {item.company || "Unnamed company"} · {item.product || "Product missing"} · {String(item.id).slice(0, 8)}
               </option>
             ))}
           </select>
@@ -70,12 +80,31 @@ export default function MatchReview({ inquiries }: { inquiries: readonly Inquiry
             </p>
           )}
           <ul className="mt-3 grid gap-2">
-            {candidates.map((supplier) => (
-              <li key={supplier.id} className="rounded-lg border border-green-200 px-4">
-                <details>
+            {candidates.map((supplier) => {
+              const flag = volumeFlag(buyer.volume, supplier.volume);
+              return (
+                <li key={`${buyer.id}-${supplier.id}`} className="rounded-lg border border-green-200 px-4">
+                  <details onToggle={(event) => {
+                    const open = event.currentTarget.open;
+                    setOpenSupplierIds((ids) =>
+                      open ? [...ids.filter((id) => id !== supplier.id), supplier.id] : ids.filter((id) => id !== supplier.id)
+                  );
+                }}>
                   <summary className="min-h-11 cursor-pointer py-3 font-semibold text-green-950">
-                    {supplier.company || "Unnamed supplier"} · {supplier.id.slice(0, 8)} · Review required
+                    {supplier.company || "Unnamed supplier"} · {String(supplier.id).slice(0, 8)} · Review required
                   </summary>
+                  <div className="mb-3 rounded-lg bg-amber-50 p-3 text-sm text-slate-800">
+                    <p className="font-semibold">Checks before introduction</p>
+                    <ul className="my-2 ml-5 list-disc">
+                      {([["Buyer", buyer], ["Supplier", supplier]] as const).map(([role, inquiry]) =>
+                        !inquiry.terms?.trim() && <li key={role}>{role} delivery terms are missing.</li>
+                      )}
+                      {flag && <li>{flag}</li>}
+                    </ul>
+                    {openSupplierIds.includes(supplier.id) && (
+                      <MatchVerification buyerId={String(buyer.id)} supplierId={String(supplier.id)} supabase={supabase} />
+                    )}
+                  </div>
                   <table className="mb-4 w-full table-fixed border-collapse text-left text-sm break-words">
                     <caption className="sr-only">Buyer and supplier reported values</caption>
                     <thead>
@@ -103,7 +132,8 @@ export default function MatchReview({ inquiries }: { inquiries: readonly Inquiry
                   </table>
                 </details>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </div>
       )}

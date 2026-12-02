@@ -3,7 +3,7 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { createClient } from "@/lib/supabase/client";
 
-const checks = {
+export const checks = {
   company_identity: "Company identity",
   representative_authority: "Representative authority",
   volume_and_units: "Volume and units",
@@ -27,7 +27,7 @@ type Entry = {
   reviewed_at: string;
 };
 
-const checkKeys = Object.keys(checks) as Check[];
+export const checkKeys = Object.keys(checks) as Check[];
 const statusKeys = Object.keys(statuses) as Status[];
 const fields = "id,status,evidence_note,reviewer_id,reviewer_email,reviewed_at";
 const inputClass = "mt-1 w-full rounded-lg border border-green-200 bg-white px-3 py-2";

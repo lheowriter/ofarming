@@ -592,7 +592,7 @@ export default function AdminPage() {
 
         </section>
 
-        <MatchReview inquiries={inquiries} />
+        <MatchReview inquiries={inquiries} supabase={supabase} />
 
         {/* PIPELINE */}
 
