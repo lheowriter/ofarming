@@ -1,0 +1,270 @@
+.site {
+  --forest: #102b24;
+  --deep: #081d18;
+  --gold: #e5cc97;
+  --ink: #192c26;
+  --muted: #495950;
+  --paper: #fcfbf7;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.site :focus-visible {
+  outline: 3px solid #98701f;
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.65rem 1rem;
+  transform: translateY(-200%);
+  background: var(--gold);
+  color: var(--deep);
+}
+
+.skip:focus { transform: translateY(0); }
+
+.wrap,
+.navbar {
+  width: min(100% - 3rem, 72rem);
+  margin-inline: auto;
+}
+
+.header, .footer {
+  background: var(--deep);
+  color: white;
+}
+
+.navbar, .footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.navbar { min-height: 5.5rem; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brand small {
+  display: block;
+  color: var(--gold);
+  font-size: 0.65rem;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+}
+
+.logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.navbar nav, .footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  color: #e0e9e2;
+  font-size: 0.9rem;
+}
+
+.navbar nav a, .footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.navbar nav a:hover, .footer nav a:hover { color: var(--gold); }
+
+.navButton, .primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid var(--gold);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.navButton, .secondary { color: #fff; }
+.navButton:hover, .secondary:hover { background: #ffffff24; }
+
+.hero {
+  display: grid;
+  align-items: center;
+  min-height: 37rem;
+  padding-block: 5rem;
+  background-color: var(--forest);
+  background-image: linear-gradient(90deg, #081d18fa 6%, #081d18e8 38%, #081d1850 100%),
+    url("/lheo-port-arthur.webp");
+  background-position: center, center 60%;
+  background-size: cover;
+  color: white;
+}
+
+.eyebrow {
+  margin-bottom: 0.75rem;
+  color: #71531d;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow, .mission .eyebrow { color: var(--gold); }
+
+.site h1, .site h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.site h1 {
+  max-width: 12ch;
+  font-size: clamp(2.65rem, 6.5vw, 5.25rem);
+}
+
+.site h2 { font-size: clamp(2.25rem, 4.5vw, 3.65rem); }
+
+.site h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tagline {
+  margin-top: 1.25rem;
+  color: var(--gold);
+  font-size: 1.04rem;
+  font-weight: 650;
+}
+
+.intro {
+  max-width: 34rem;
+  margin-top: 0.65rem;
+  color: #edf2ee;
+  font-size: 1.05rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.primary {
+  background: var(--gold);
+  color: var(--deep);
+}
+
+.primary:hover { background: #f4dfb4; }
+
+.section, .process, .mission { padding-block: clamp(3rem, 7vw, 6rem); }
+
+.divisions, .missionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.divisions { margin-top: 2rem; }
+
+.division {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.35rem, 4vw, 2.3rem);
+  border: 1px solid #d6ddce;
+  border-top: 3px solid #af8c4b;
+  background: white;
+}
+
+.division p:not(.eyebrow), .steps p {
+  margin-block: 0.7rem 1.1rem;
+  color: var(--muted);
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: auto;
+  color: #184b3a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.process { background: #eef2e9; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.steps li {
+  padding-top: 1rem;
+  border-top: 1px solid #9caa99;
+}
+
+.mission {
+  background: var(--forest);
+  color: #fff;
+}
+
+.missionGrid { gap: clamp(1.5rem, 6vw, 5rem); }
+
+.belief {
+  max-width: 26rem;
+  margin-top: 1.15rem;
+  color: var(--gold);
+  font: 1.35rem/1.4 Georgia, serif;
+}
+
+.missionCopy {
+  display: grid;
+  gap: 1rem;
+  color: #e1ece3;
+}
+
+.missionCopy h3 { margin-top: 0.5rem; }
+
+.footer { padding-block: 1.5rem; }
+.footer p { color: #d1ded4; }
+
+@media (max-width: 43rem) {
+  .wrap, .navbar { width: calc(100% - 2rem); }
+  .navbar { flex-wrap: wrap; gap: 0.45rem; padding-block: 0.8rem; }
+  .navbar nav { order: 1; width: 100%; }
+  .brand { gap: 0.5rem; }
+  .logo { width: 3.25rem; height: 3.25rem; }
+  .navButton { padding-inline: 0.7rem; }
+  .hero {
+    min-height: 31rem;
+    padding-block: 3.25rem;
+    background-image: linear-gradient(90deg, #081d18f5, #081d18bc),
+      url("/lheo-port-arthur.webp");
+  }
+  .divisions, .steps, .missionGrid { grid-template-columns: 1fr; }
+  .steps { gap: 0.75rem; }
+  .footerRow { align-items: flex-start; flex-direction: column; gap: 0.5rem; }
+}
