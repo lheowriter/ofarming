@@ -71,9 +71,65 @@ function isReady(match: Match) {
   return match.available >= match.demand && match.checks.every((check) => check.complete);
 }
 
+const decisions = [
+  ["introduce", "Proceed to introduction"],
+  ["verify", "Request missing verification"],
+  ["volume", "Resolve the volume shortfall first"],
+] as const;
+
+function exerciseAnswer(match: Match) {
+  if (match.available < match.demand) return "volume";
+  return isReady(match) ? "introduce" : "verify";
+}
+
+function DealExercise({ match, onPass }: { match: Match; onPass: () => void }) {
+  const [decision, setDecision] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const answer = exerciseAnswer(match);
+
+  return (
+    <form
+      className="mt-5 rounded-md border border-[#cbd8ce] bg-[#f2f4ee] p-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const correct = decision === answer;
+        if (correct) onPass();
+        const reason = {
+          introduce: "Supply covers demand and all listed checks are complete.",
+          verify: "Supply covers demand, and the supplier’s representative authority is still pending.",
+          volume: "The supplier cannot cover the requested quantity. Delivery terms also need confirmation.",
+        }[answer];
+        setFeedback(correct ? `Correct. ${reason}` : `Try again. ${reason}`);
+      }}
+    >
+      <h3 className="font-semibold">Match review exercise</h3>
+      <label className="mt-2 grid gap-1">
+        What should the broker do next?
+        <select
+          required
+          value={decision}
+          onChange={(event) => {
+            setDecision(event.target.value);
+            setFeedback("");
+          }}
+          className="min-h-11 w-full rounded border border-[#769083] bg-white px-2"
+        >
+          <option value="">Choose an action</option>
+          {decisions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
+      </label>
+      <button type="submit" className="mt-3 min-h-11 rounded bg-[#102b24] px-3 font-semibold text-white">
+        Check answer
+      </button>
+      <p aria-live="polite" className="mt-2 text-sm">{feedback}</p>
+    </form>
+  );
+}
+
 export default function CommandCenter() {
   const [market, setMarket] = useState<MarketFilter>("All markets");
   const [selectedId, setSelectedId] = useState(matches[0].id);
+  const [passedIds, setPassedIds] = useState<string[]>([]);
   const visible = matches.filter((match) => market === "All markets" || match.market === market);
   const selected = visible.find((match) => match.id === selectedId) ?? visible[0];
   const ready = visible.filter(isReady).length;
@@ -117,6 +173,10 @@ export default function CommandCenter() {
             </div>
           ))}
         </dl>
+
+        <p aria-live="polite" className="font-semibold">
+          Exercises completed: {passedIds.length} of {matches.length}
+        </p>
 
         <div className="grid gap-5 lg:grid-cols-[1fr_1.35fr]">
           <section className="rounded-lg border border-[#cbd8ce] bg-white p-5" aria-labelledby="match-list">
@@ -162,6 +222,11 @@ export default function CommandCenter() {
                 </li>
               ))}
             </ul>
+            <DealExercise
+              key={selected.id}
+              match={selected}
+              onPass={() => setPassedIds((ids) => ids.includes(selected.id) ? ids : [...ids, selected.id])}
+            />
           </section>
         </div>
       </div>
