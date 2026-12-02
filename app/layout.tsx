@@ -12,28 +12,25 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "LHEO Global Energy | Independent Petroleum Brokerage";
+const description =
+  "Independent petroleum brokerage for international EN590 diesel and U.S. wholesale fuel inquiries.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ofarming.xyz"),
-
-  title: "OFarming | EN590 Buyer & Supplier Verification",
-
-  description:
-    "Connecting international EN590 10 PPM diesel buyers, suppliers, refineries and mandates through structured intake, due diligence and buyer/supplier matching.",
-
+  metadataBase: new URL("https://www.lheoglobalenergy.com"),
+  title,
+  description,
   openGraph: {
-    title: "OFarming | EN590 Buyer & Supplier Verification",
-    description:
-      "Connect. Verify. Facilitate. Connecting international diesel buyers, suppliers, refineries and mandates.",
-    url: "https://ofarming.xyz",
-    siteName: "OFarming",
+    title,
+    description,
+    url: "/",
+    siteName: "LHEO Global Energy",
     type: "website",
   },
-
   twitter: {
-    card: "summary",
-    title: "OFarming | EN590 Buyer & Supplier Verification",
-    description:
-      "Connect. Verify. Facilitate. International EN590 10 PPM diesel trade.",
+    card: "summary_large_image",
+    title,
+    description,
   },
 };
 
