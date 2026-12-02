@@ -17,6 +17,24 @@ const process = [
   },
 ];
 
+const inquiryWalkthrough = [
+  {
+    title: "What the buyer submits",
+    description:
+      "The buyer gives LHEO their company name, representative and business email, then specifies EN590 10 ppm diesel, 25,000 metric tons per month and delivery to Rotterdam. These details give the desk a starting point for comparing supply options.",
+  },
+  {
+    title: "What LHEO reviews",
+    description:
+      "The desk reviews company identity, the representative’s authority, and whether a prospective supplier can meet the requested grade, volume, destination, timing and terms. If something is missing, such as evidence that the supplier’s representative is authorized, the desk can ask for it before making an introduction.",
+  },
+  {
+    title: "What happens next",
+    description:
+      "If the review supports an introduction and the requirements align, LHEO can connect the parties to discuss commercial terms. If there is no suitable match or a key detail is unresolved, the inquiry may remain open for further review. Submitting an inquiry does not guarantee supply, a price or an introduction.",
+  },
+];
+
 export default function Page() {
   return (
     <div className={styles.site}>
@@ -103,6 +121,23 @@ export default function Page() {
                 </li>
               ))}
             </ol>
+
+            <div className="mt-8 rounded-lg border border-[#cbd8ce] bg-white p-5 sm:p-7" aria-labelledby="walkthrough-title">
+              <h3 id="walkthrough-title">Walk through a sample inquiry</h3>
+              <p className="mt-2 text-[#495950]">
+                Follow a fictional buyer seeking diesel for delivery to Rotterdam.
+              </p>
+              <div className="mt-4 divide-y divide-[#d6ddce]">
+                {inquiryWalkthrough.map(({ title, description }) => (
+                  <details key={title}>
+                    <summary className="min-h-11 cursor-pointer py-3 font-semibold text-[#184b3a]">
+                      {title}
+                    </summary>
+                    <p className="max-w-3xl pb-4 text-[#495950]">{description}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
