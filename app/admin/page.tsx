@@ -8,6 +8,7 @@ import React, {
 } from "react";
 
 import Link from "next/link";
+import InquiryVerification from "./inquiry-verification";
 import MatchReview from "./match-review";
 import { createClient } from "@/lib/supabase/client";
 
@@ -843,6 +844,8 @@ export default function AdminPage() {
                 value={selected.notes}
               />
             </div>
+
+            <InquiryVerification key={selected.id} inquiryId={String(selected.id)} supabase={supabase} />
 
             <div className="mt-6 rounded-xl border border-green-100 bg-green-50 p-5">
 
