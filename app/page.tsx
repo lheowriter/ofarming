@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./corporate.module.css";
 
@@ -23,7 +24,14 @@ export default function Page() {
       <header className={styles.header}>
         <div className={styles.navbar}>
           <Link href="/" className={styles.brand}>
-            <span aria-hidden="true" className={styles.mark}>L</span>
+            <Image
+              src="/lheo-logo.webp"
+              alt=""
+              width={72}
+              height={72}
+              className={styles.logo}
+              unoptimized
+            />
             <span>LHEO <small>GLOBAL ENERGY</small></span>
           </Link>
           <nav aria-label="Main navigation">

@@ -47,7 +47,7 @@
   gap: 1.25rem;
 }
 
-.navbar { min-height: 5rem; }
+.navbar { min-height: 5.5rem; }
 
 .brand {
   display: inline-flex;
@@ -66,14 +66,11 @@
   letter-spacing: 0.18em;
 }
 
-.mark {
-  display: grid;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  font: 1.65rem Georgia, serif;
+.logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
 }
 
 .navbar nav, .footer nav {
@@ -258,6 +255,8 @@
   .wrap, .navbar { width: calc(100% - 2rem); }
   .navbar { flex-wrap: wrap; gap: 0.45rem; padding-block: 0.8rem; }
   .navbar nav { order: 1; width: 100%; }
+  .brand { gap: 0.5rem; }
+  .logo { width: 3.25rem; height: 3.25rem; }
   .navButton { padding-inline: 0.7rem; }
   .hero {
     min-height: 31rem;
