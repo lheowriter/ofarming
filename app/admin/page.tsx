@@ -8,6 +8,7 @@ import React, {
 } from "react";
 
 import Link from "next/link";
+import { SupplierImport, SupplierSources } from "./supplier-import";
 import { createClient } from "@/lib/supabase/client";
 
 type Inquiry = {
@@ -582,6 +583,8 @@ export default function AdminPage() {
 
         </section>
 
+        <SupplierImport supabase={supabase} onImported={loadInquiries} />
+
         {/* PIPELINE */}
 
         <section className="mt-8 rounded-2xl border border-green-100 bg-white p-6 shadow-sm">
@@ -832,6 +835,10 @@ export default function AdminPage() {
                 value={selected.notes}
               />
             </div>
+
+            {selected.type === "Seller" && (
+              <SupplierSources key={selected.id} inquiryId={String(selected.id)} supabase={supabase} />
+            )}
 
             <div className="mt-6 rounded-xl border border-green-100 bg-green-50 p-5">
 
