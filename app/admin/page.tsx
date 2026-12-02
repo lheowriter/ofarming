@@ -485,6 +485,14 @@ export default function AdminPage() {
               </p>
             </div>
 
+            <Link
+              href="/demo"
+              prefetch={false}
+              className="rounded-lg border border-green-400 px-4 py-2 text-sm font-bold hover:bg-white/10"
+            >
+              Command Center Demo
+            </Link>
+
             <button
               onClick={signOut}
               className="rounded-lg border border-green-400 px-4 py-2 text-sm font-bold hover:bg-white/10"
