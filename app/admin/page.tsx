@@ -1,5 +1,7 @@
 "use client";
 
+import { isDomesticFuelInquiry } from "@/lib/domestic-fuel";
+
 import React, {
   useCallback,
   useEffect,
@@ -731,7 +733,7 @@ export default function AdminPage() {
                     <td className="p-4">
                       {item.type === "Seller"
                         ? "Supplier"
-                        : item.type}
+                        : isDomesticFuelInquiry(item.terms) ? "Domestic Buyer" : item.type}
                     </td>
 
                     <td className="p-4">

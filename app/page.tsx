@@ -101,9 +101,9 @@ export default function Page() {
                   and the Texas Panhandle. Include your fuel grade, location, estimated volume
                   and how often you need supply.
                 </p>
-                <a className={styles.textLink} href="mailto:lheoglobalenergy@gmail.com?subject=Domestic%20wholesale%20fuel%20inquiry">
-                  Contact the domestic desk
-                </a>
+                <Link className={styles.textLink} href="/intake?market=domestic">
+                  Submit a domestic fuel inquiry
+                </Link>
               </article>
             </div>
           </div>

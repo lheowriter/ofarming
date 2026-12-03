@@ -1,5 +1,7 @@
 "use client";
 
+import { isDomesticFuelInquiry } from "@/lib/domestic-fuel";
+
 import { useState } from "react";
 import type { createClient } from "@/lib/supabase/client";
 import { volumeFlag } from "./match-flags";
@@ -30,7 +32,7 @@ export default function MatchReview({ inquiries, supabase }: {
   const [buyerId, setBuyerId] = useState("");
   const [openSupplierIds, setOpenSupplierIds] = useState<string[]>([]);
   const open = inquiries.filter((item) => !inactiveStages.has(item.status?.trim().toLowerCase()));
-  const buyers = open.filter((item) => item.type === "Buyer");
+  const buyers = open.filter((item) => item.type === "Buyer" && !isDomesticFuelInquiry(item.terms));
   const buyer = buyers.find((item) => String(item.id) === buyerId);
   const product = normalizeProduct(buyer?.product);
   const candidates = product
@@ -40,7 +42,7 @@ export default function MatchReview({ inquiries, supabase }: {
 
   return (
     <section className="mt-8 rounded-2xl border border-green-100 bg-white p-6 shadow-sm" aria-labelledby="match-review-title">
-      <h2 id="match-review-title" className="text-xl font-bold text-green-950">Buyer–supplier match review</h2>
+      <h2 id="match-review-title" className="text-xl font-bold text-green-950">International buyer–supplier match review</h2>
       <p className="mt-2 max-w-3xl text-sm text-slate-600">
         Compare open inquiries from the current dashboard by reported product. A candidate requires broker review before an introduction.
       </p>

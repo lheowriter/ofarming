@@ -1,5 +1,7 @@
 "use client";
 
+import { domesticFuelPrefix } from "@/lib/domestic-fuel";
+
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
@@ -16,20 +18,22 @@ type FormState = {
   geography: string;
   terms: string;
   deliveryTiming: string;
+  frequency: string;
   notes: string;
 };
 
-function initialState(type: IntakeType): FormState {
+function initialState(type: IntakeType, domestic = false): FormState {
   return {
     type,
     company: "",
     contact: "",
     email: "",
-    product: "EN590 10ppm",
+    product: domestic ? "" : "EN590 10ppm",
     volume: "",
     geography: "",
     terms: type === "Buyer" ? "" : "FOB / CIF",
     deliveryTiming: "",
+    frequency: "",
     notes: "",
   };
 }
@@ -61,6 +65,7 @@ export default function PublicIntakePage() {
     initialState("Buyer")
   );
 
+  const [domestic, setDomestic] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -73,7 +78,10 @@ export default function PublicIntakePage() {
 
     const role = params.get("role")?.toLowerCase();
 
-    if (role === "seller" || role === "supplier") {
+    if (params.get("market") === "domestic") {
+      setDomestic(true);
+      setForm(initialState("Buyer", true));
+    } else if (role === "seller" || role === "supplier") {
       setForm(initialState("Seller"));
     } else if (role === "buyer") {
       setForm(initialState("Buyer"));
@@ -131,8 +139,16 @@ export default function PublicIntakePage() {
       return;
     }
 
+    if (domestic && (
+      !form.product.trim() || !form.geography.trim() || !form.frequency.trim() ||
+      !form.deliveryTiming || !form.terms || !Number.isSafeInteger(Number(form.volume)) || Number(form.volume) <= 0
+    )) {
+      setError("Enter the fuel grade, positive gallons per order, fulfillment method, location, frequency and start date.");
+      return;
+    }
+
     if (
-      form.type === "Buyer" &&
+      !domestic && form.type === "Buyer" &&
       [form.volume, form.geography, form.terms, form.deliveryTiming].some(
         (value) => !value.trim()
       )
@@ -159,10 +175,14 @@ export default function PublicIntakePage() {
         contact: form.contact.trim(),
         email: form.email.trim(),
         product: form.product.trim(),
-        volume: form.volume.trim(),
+        volume: domestic ? form.volume.trim() + " US gal per order" : form.volume.trim(),
         geography: form.geography.trim(),
-        terms: form.terms.trim(),
-        notes: form.type === "Buyer"
+        terms: domestic ? domesticFuelPrefix + form.terms : form.terms.trim(),
+        notes: domestic
+          ? [`Order frequency: ${form.frequency.trim()}`, `Requested start date: ${form.deliveryTiming}`, form.notes.trim()]
+              .filter(Boolean)
+              .join("\n\n")
+          : form.type === "Buyer"
           ? [`Delivery timing: ${form.deliveryTiming.trim()}`, form.notes.trim()]
               .filter(Boolean)
               .join("\n\n")
@@ -185,7 +205,7 @@ export default function PublicIntakePage() {
           : "Your supply offer has been submitted successfully for review."
       );
 
-      setForm(initialState(form.type));
+      setForm(initialState(form.type, domestic));
       setConsent(false);
     } catch (err: unknown) {
       console.error("LHEO Global Energy intake submission failed", err);
@@ -235,23 +255,24 @@ export default function PublicIntakePage() {
         <div className="mx-auto max-w-4xl">
 
           <span className="inline-block rounded-full border border-lime-400/40 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-lime-300">
-            International Petroleum Trade
+            {domestic ? "Domestic Wholesale Fuel" : "International Petroleum Trade"}
           </span>
 
           <h1 className="mt-5 text-4xl font-bold tracking-tight md:text-5xl">
-            Commercial
+            {domestic ? "Domestic Buyer" : "Commercial"}
             <span className="text-lime-400">
               {" "}Intake Portal
             </span>
           </h1>
 
           <p className="mt-4 text-lg text-green-100">
-            EN590 Buyer &amp; Supplier Verification
+            {domestic ? "Amarillo and the Texas Panhandle" : "EN590 Buyer & Supplier Verification"}
           </p>
 
           <p className="mt-3 max-w-2xl leading-relaxed text-green-100/80">
-            Submit your purchase requirements or supply
-            offer for preliminary commercial review.
+            {domestic
+              ? "Tell us what fuel you need and whether you prefer delivery or rack pickup."
+              : "Submit your purchase requirements or supply offer for preliminary commercial review."}
           </p>
 
           <p className="mt-5 font-semibold text-lime-300">
@@ -266,7 +287,7 @@ export default function PublicIntakePage() {
 
         {/* ROLE SELECTOR */}
 
-        <section className="mb-8 rounded-2xl border border-green-100 bg-white p-6 shadow-sm">
+        {!domestic && <section className="mb-8 rounded-2xl border border-green-100 bg-white p-6 shadow-sm">
 
           <p className="mb-4 text-xs font-bold uppercase tracking-widest text-green-700">
             Select Your Business Role
@@ -320,7 +341,7 @@ export default function PublicIntakePage() {
 
           </div>
 
-        </section>
+        </section>}
 
         {/* CONFIRMATION */}
 
@@ -459,6 +480,30 @@ export default function PublicIntakePage() {
 
               </div>
 
+              {domestic ? (
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="Fuel and Grade" required value={form.product} placeholder="Example: Clear on-road ULSD"
+                    onChange={(e) => updateField("product", e.target.value)} />
+                  <Field label="Estimated US Gallons per Order" type="number" min="1" step="1" required value={form.volume}
+                    onChange={(e) => updateField("volume", e.target.value)} />
+                  <label className="block">
+                    <span className="mb-2 block text-sm font-semibold text-green-950">Fulfillment Method *</span>
+                    <select required value={form.terms} onChange={(e) => updateField("terms", e.target.value)}
+                      className="w-full rounded-xl border border-green-200 bg-white px-4 py-3 text-sm text-slate-900">
+                      <option value="">Select delivery or pickup</option>
+                      <option value="Delivery">Delivery</option>
+                      <option value="Rack pickup">Rack pickup</option>
+                    </select>
+                  </label>
+                  <Field label={form.terms === "Rack pickup" ? "Preferred Rack or Pickup City and State" : "Delivery City and State"}
+                    required value={form.geography} placeholder="Example: Amarillo, TX"
+                    onChange={(e) => updateField("geography", e.target.value)} />
+                  <Field label="Order Frequency" required value={form.frequency} placeholder="Example: Weekly or one-time"
+                    onChange={(e) => updateField("frequency", e.target.value)} />
+                  <Field label="Requested Start Date" type="date" required value={form.deliveryTiming}
+                    onChange={(e) => updateField("deliveryTiming", e.target.value)} />
+                </div>
+              ) : (
               <div className="grid gap-5 sm:grid-cols-2">
 
                 <Field
@@ -521,6 +566,7 @@ export default function PublicIntakePage() {
                 )}
 
               </div>
+              )}
 
             </section>
 
@@ -648,7 +694,7 @@ export default function PublicIntakePage() {
         </Link>
 
         <p className="mt-3 text-sm text-green-200">
-          EN590 Buyer &amp; Supplier Verification
+          {domestic ? "Domestic Wholesale Fuel" : "EN590 Buyer & Supplier Verification"}
         </p>
 
         <p className="mt-2 font-medium text-lime-300">
