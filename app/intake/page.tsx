@@ -172,7 +172,7 @@ export default function PublicIntakePage() {
       setForm(initialState(form.type));
       setConsent(false);
     } catch (err: unknown) {
-      console.error("OFarming intake submission failed", err);
+      console.error("LHEO Global Energy intake submission failed", err);
 
       setError(
         "We were unable to submit your information. Please try again."
@@ -197,7 +197,7 @@ export default function PublicIntakePage() {
             href="/"
             className="text-3xl font-bold tracking-tight"
           >
-            OFarming
+            LHEO Global Energy
             <span className="text-lime-400">.</span>
           </Link>
 
@@ -322,7 +322,7 @@ export default function PublicIntakePage() {
             </p>
 
             <p className="mt-2 text-sm">
-              Thank you for contacting OFarming.
+              Thank you for contacting LHEO Global Energy.
             </p>
 
             <Link
@@ -546,7 +546,7 @@ export default function PublicIntakePage() {
               </h3>
 
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                Your information is submitted to OFarming
+                Your information is submitted to LHEO Global Energy
                 for commercial intake, preliminary review
                 and potential business follow-up.
                 Submission does not constitute a purchase
@@ -574,7 +574,7 @@ export default function PublicIntakePage() {
 
                 <span className="text-sm font-medium text-green-950">
                   I acknowledge this notice and authorize
-                  OFarming to review my submission and
+                  LHEO Global Energy to review my submission and
                   contact me regarding this inquiry.
                 </span>
 
@@ -612,7 +612,7 @@ export default function PublicIntakePage() {
           href="/"
           className="text-2xl font-bold"
         >
-          OFarming
+          LHEO Global Energy
           <span className="text-lime-400">.</span>
         </Link>
 
@@ -625,7 +625,7 @@ export default function PublicIntakePage() {
         </p>
 
         <p className="mt-6 text-xs text-green-200/70">
-          © {new Date().getFullYear()} OFarming.
+          © {new Date().getFullYear()} LHEO Global Energy.
           All rights reserved.
         </p>
 

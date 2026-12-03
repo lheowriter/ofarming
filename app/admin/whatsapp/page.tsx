@@ -374,7 +374,7 @@ export default function WhatsAppLeadEngine() {
         ? "?role=seller"
         : "";
 
-  const response = `Greetings from LHEO Global Energy, powered by OFarming.
+  const response = `Greetings from LHEO Global Energy.
 
 Thank you for sharing your commercial inquiry regarding ${
     lead.product || "petroleum products"
@@ -384,14 +384,14 @@ We would welcome the opportunity to conduct a preliminary commercial review.
 
 Please provide your registered company details, authorized representative information, product specifications, volume and commercial terms through our official intake portal:
 
-https://ofarming.xyz/intake${roleQuery}
+https://www.lheoglobalenergy.com/intake${roleQuery}
 
 All opportunities are subject to independent verification and commercial review.
 
 LHEO Global Energy
 Connect. Verify. Facilitate.
 lheoglobalenergy@gmail.com
-https://ofarming.xyz`;
+https://www.lheoglobalenergy.com`;
 
   async function copyResponse() {
     try {
@@ -485,9 +485,6 @@ https://ofarming.xyz`;
               WhatsApp Lead Acquisition Engine
             </p>
 
-            <p className="mt-1 text-xs text-green-300">
-              Powered by OFarming
-            </p>
           </div>
 
           <Link
@@ -930,7 +927,7 @@ https://ofarming.xyz`;
         </p>
 
         <p className="mt-2 text-sm text-green-200">
-          WhatsApp Lead Intelligence · Powered by OFarming
+          WhatsApp Lead Intelligence
         </p>
 
         <p className="mt-3 text-lime-400">

@@ -372,9 +372,6 @@ export default function AdminPage() {
               Broker Command Center
             </p>
 
-            <p className="mt-2 text-sm text-green-200">
-              Powered by OFarming
-            </p>
           </div>
 
           <form
@@ -441,7 +438,7 @@ export default function AdminPage() {
               href="/"
               className="mt-5 block text-center text-sm font-medium text-green-800"
             >
-              ← Return to OFarming
+              ← Return to LHEO Global Energy
             </Link>
 
           </form>
@@ -473,7 +470,7 @@ export default function AdminPage() {
             </h1>
 
             <p className="mt-1 text-sm text-green-200">
-              Broker Command Center · Powered by OFarming
+              Broker Command Center
             </p>
           </div>
 
@@ -654,7 +651,7 @@ export default function AdminPage() {
             </h2>
 
             <p className="mt-2 text-sm text-slate-500">
-              Live submissions from the OFarming Commercial Intake Portal.
+              Live submissions from the LHEO Global Energy Commercial Intake Portal.
             </p>
 
           </div>
@@ -889,7 +886,7 @@ export default function AdminPage() {
               </div>
 
               <p className="mt-3 text-xs text-slate-500">
-                Status changes are saved to the OFarming database.
+                Status changes are saved to the LHEO Global Energy database.
               </p>
 
             </div>
@@ -948,7 +945,7 @@ export default function AdminPage() {
         </p>
 
         <p className="mt-2 text-sm text-green-200">
-          Private Broker Operations · Powered by OFarming
+          Private Broker Operations
         </p>
 
         <p className="mt-3 text-sm text-lime-300">
