@@ -21,7 +21,7 @@ const inquiryWalkthrough = [
   {
     title: "What the buyer submits",
     description:
-      "The buyer gives LHEO their company name, representative and business email, then specifies EN590 10 ppm diesel, 25,000 metric tons per month and delivery to Rotterdam. These details give the desk a starting point for comparing supply options.",
+      "The buyer gives LHEO their company name, representative and business email, then specifies EN590 10 ppm diesel, 25,000 metric tons per lift, CIF Rotterdam, with the first lift in March and monthly deliveries thereafter. These details give the desk a starting point for comparing supply options.",
   },
   {
     title: "What LHEO reviews",

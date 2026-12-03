@@ -15,6 +15,7 @@ type FormState = {
   volume: string;
   geography: string;
   terms: string;
+  deliveryTiming: string;
   notes: string;
 };
 
@@ -27,7 +28,8 @@ function initialState(type: IntakeType): FormState {
     product: "EN590 10ppm",
     volume: "",
     geography: "",
-    terms: type === "Buyer" ? "CIF / LC" : "FOB / CIF",
+    terms: type === "Buyer" ? "" : "FOB / CIF",
+    deliveryTiming: "",
     notes: "",
   };
 }
@@ -87,7 +89,7 @@ export default function PublicIntakePage() {
     setForm((previous) => ({
       ...previous,
       type,
-      terms: type === "Buyer" ? "CIF / LC" : "FOB / CIF",
+      terms: type === "Buyer" ? "" : "FOB / CIF",
     }));
   }
 
@@ -129,6 +131,16 @@ export default function PublicIntakePage() {
       return;
     }
 
+    if (
+      form.type === "Buyer" &&
+      [form.volume, form.geography, form.terms, form.deliveryTiming].some(
+        (value) => !value.trim()
+      )
+    ) {
+      setError("Enter the volume per lift, delivery port, delivery terms and delivery timing.");
+      return;
+    }
+
     if (!consent) {
       setError(
         "Please acknowledge the submission notice."
@@ -150,7 +162,11 @@ export default function PublicIntakePage() {
         volume: form.volume.trim(),
         geography: form.geography.trim(),
         terms: form.terms.trim(),
-        notes: form.notes.trim(),
+        notes: form.type === "Buyer"
+          ? [`Delivery timing: ${form.deliveryTiming.trim()}`, form.notes.trim()]
+              .filter(Boolean)
+              .join("\n\n")
+          : form.notes.trim(),
         status: "New",
         created_at: new Date().toISOString(),
       };
@@ -457,10 +473,11 @@ export default function PublicIntakePage() {
                 <Field
                   label={
                     isBuyer
-                      ? "Required Volume"
+                      ? "Volume per Lift"
                       : "Available Volume"
                   }
-                  placeholder="Example: 50,000 MT per month"
+                  required={isBuyer}
+                  placeholder={isBuyer ? "Example: 25,000 MT per lift" : "Example: 50,000 MT per month"}
                   value={form.volume}
                   onChange={(e) =>
                     updateField("volume", e.target.value)
@@ -473,6 +490,7 @@ export default function PublicIntakePage() {
                       ? "Destination / Delivery Port"
                       : "Product Origin / Loading Port"
                   }
+                  required={isBuyer}
                   placeholder="Country and port"
                   value={form.geography}
                   onChange={(e) =>
@@ -481,13 +499,26 @@ export default function PublicIntakePage() {
                 />
 
                 <Field
-                  label="Preferred Commercial Terms"
+                  label={isBuyer ? "Delivery Terms" : "Preferred Commercial Terms"}
+                  required={isBuyer}
                   placeholder="CIF / FOB / LC"
                   value={form.terms}
                   onChange={(e) =>
                     updateField("terms", e.target.value)
                   }
                 />
+
+                {isBuyer && (
+                  <Field
+                    label="Delivery Timing"
+                    required
+                    placeholder="Example: First lift in March, then monthly"
+                    value={form.deliveryTiming}
+                    onChange={(e) =>
+                      updateField("deliveryTiming", e.target.value)
+                    }
+                  />
+                )}
 
               </div>
 

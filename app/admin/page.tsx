@@ -80,7 +80,7 @@ function Detail({
       <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
         {label}
       </p>
-      <p className="mt-2 break-words font-medium text-slate-900">
+      <p className="mt-2 whitespace-pre-wrap break-words font-medium text-slate-900">
         {value || "Not provided"}
       </p>
     </div>
