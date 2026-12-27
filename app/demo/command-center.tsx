@@ -148,6 +148,7 @@ export default function CommandCenter() {
             Demo mode uses fictional deals to show how volume and verification affect introduction readiness.
           </p>
           <Link href="/demo/linkedin" className="mt-5 inline-flex rounded-md bg-[#e5cc97] px-4 py-3 font-semibold text-[#081d18]">LinkedIn Intelligence &amp; Broker Mastery →</Link>
+          <Link href="/demo/energy" className="ml-2 mt-5 inline-flex rounded-md bg-[#e5cc97] px-4 py-3 font-semibold text-[#081d18]">Electricity &amp; Natural Gas Practice →</Link>
         </div>
       </header>
 
