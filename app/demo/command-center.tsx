@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 type Market = "International" | "Domestic";
 type Match = {
@@ -146,6 +147,7 @@ export default function CommandCenter() {
           <p className="mt-4 max-w-2xl text-[#dbe8df]">
             Demo mode uses fictional deals to show how volume and verification affect introduction readiness.
           </p>
+          <Link href="/demo/linkedin" className="mt-5 inline-flex rounded-md bg-[#e5cc97] px-4 py-3 font-semibold text-[#081d18]">LinkedIn Intelligence &amp; Broker Mastery →</Link>
         </div>
       </header>
 
