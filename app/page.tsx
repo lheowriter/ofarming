@@ -41,16 +41,8 @@ export default function Page() {
       <a className={styles.skip} href="#main-content">Skip to content</a>
       <header className={styles.header}>
         <div className={styles.navbar}>
-          <Link href="/" className={styles.brand}>
-            <Image
-              src="/lheo-logo.webp"
-              alt=""
-              width={72}
-              height={72}
-              className={styles.logo}
-              unoptimized
-            />
-            <span>LHEO <small>GLOBAL ENERGY</small></span>
+          <Link href="/" className={styles.brand} aria-label="LHEO Global Energy home">
+            <Image src="/lheo-globe-mark.webp" alt="LHEO Global Energy, LLC" width={768} height={512} className={styles.logo} priority />
           </Link>
           <nav aria-label="Main navigation">
             <a href="#services">Divisions</a>
@@ -184,7 +176,7 @@ export default function Page() {
         <div className={styles.wrap}>
           <div className={styles.footerRow}>
             <div>
-              <strong>LHEO Global Energy</strong>
+              <Image src="/lheo-globe-mark.webp" alt="LHEO Global Energy, LLC" width={130} height={87} className={styles.footerLogo} />
               <p>Amarillo, Texas</p>
             </div>
             <nav aria-label="Footer navigation">

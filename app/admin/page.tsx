@@ -8,6 +8,7 @@ import React, {
 } from "react";
 
 import Link from "next/link";
+import Image from "next/image";
 import { SupplierImport, SupplierSources } from "./supplier-import";
 import { createClient } from "@/lib/supabase/client";
 
@@ -336,11 +337,9 @@ export default function AdminPage() {
 
   if (checking) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#063b23] p-6 text-white">
+      <main className="flex min-h-screen items-center justify-center bg-[#09182e] p-6 text-white">
         <div className="text-center">
-          <h1 className="text-3xl font-bold">
-            LHEO GLOBAL ENERGY
-          </h1>
+          <h1><Image src="/lheo-globe-mark.webp" alt="LHEO Global Energy, LLC" width={176} height={117} className="rounded-md mx-auto" /></h1>
           <p className="mt-4 text-lime-300">
             Verifying administrator access...
           </p>
@@ -351,20 +350,12 @@ export default function AdminPage() {
 
   if (!authorized) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#032619] to-[#12643d] px-4 py-12">
+      <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#09182e] to-[#17304e] px-4 py-12">
 
         <div className="w-full max-w-md">
 
           <div className="mb-8 text-center text-white">
-            <div className="mb-4 text-5xl">🌐</div>
-
-            <h1 className="text-4xl font-bold tracking-tight">
-              LHEO
-            </h1>
-
-            <h2 className="mt-1 text-2xl font-bold tracking-widest text-lime-400">
-              GLOBAL ENERGY
-            </h2>
+            <h1><Image src="/lheo-globe-mark.webp" alt="LHEO Global Energy, LLC" width={240} height={160} className="rounded-md mx-auto" /></h1>
 
             <p className="mt-4 text-green-100">
               Broker Command Center
@@ -455,17 +446,12 @@ export default function AdminPage() {
 
       {/* HEADER */}
 
-      <header className="bg-[#063b23] text-white">
+      <header className="bg-[#09182e] text-white">
 
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-6">
 
           <div>
-            <h1 className="text-2xl font-bold">
-              LHEO GLOBAL
-              <span className="text-lime-400">
-                {" "}ENERGY
-              </span>
-            </h1>
+            <h1><Image src="/lheo-globe-mark.webp" alt="LHEO Global Energy, LLC" width={144} height={96} className="rounded-md " /></h1>
 
             <p className="mt-1 text-sm text-green-200">
               Broker Command Center
@@ -924,11 +910,9 @@ export default function AdminPage() {
 
       </div>
 
-      <footer className="mt-8 bg-[#032619] px-6 py-8 text-center text-white">
+      <footer className="mt-8 bg-[#09182e] px-6 py-8 text-center text-white">
 
-        <p className="font-bold">
-          LHEO GLOBAL ENERGY
-        </p>
+        <Image src="/lheo-globe-mark.webp" alt="LHEO Global Energy, LLC" width={132} height={88} className="rounded-md mx-auto" />
 
         <p className="mt-2 text-sm text-green-200">
           Private Broker Operations

@@ -25,10 +25,12 @@ export const metadata: Metadata = {
     description,
     url: "/",
     siteName: "LHEO Global Energy",
+    images: [{ url: "/lheo-globe-mark.webp", width: 768, height: 512, alt: "LHEO Global Energy, LLC" }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/lheo-globe-mark.webp"],
     title,
     description,
   },

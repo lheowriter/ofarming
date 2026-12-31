@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 
 type IntakeType = "Buyer" | "Seller";
@@ -189,17 +190,11 @@ export default function PublicIntakePage() {
 
       {/* CORPORATE NAVIGATION */}
 
-      <header className="border-b border-green-800 bg-[#063b23] text-white">
+      <header className="border-b border-[#30435d] bg-[#09182e] text-white">
 
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
 
-          <Link
-            href="/"
-            className="text-3xl font-bold tracking-tight"
-          >
-            LHEO Global Energy
-            <span className="text-lime-400">.</span>
-          </Link>
+          <Link href="/" aria-label="LHEO Global Energy home"><Image src="/lheo-globe-mark.webp" alt="LHEO Global Energy, LLC" width={144} height={96} className="rounded-md " /></Link>
 
           <Link
             href="/"
