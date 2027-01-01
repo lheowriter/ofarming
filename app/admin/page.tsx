@@ -592,6 +592,12 @@ export default function AdminPage() {
 
         </section>
 
+        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-slate-900">Document Intelligence Center</h2>
+          <p className="mt-2 text-sm text-slate-600">Review the fictional-data pilot for KYC, counterparty document extraction, and compliance workflows. No production records are connected. Do not upload sensitive documents.</p>
+          <Link href="/due-diligence-preview.html" className="mt-4 inline-block rounded-lg bg-slate-900 px-4 py-3 font-semibold text-amber-200">Open review pilot</Link>
+        </section>
+
         <SupplierImport supabase={supabase} onImported={loadInquiries} />
 
         <MatchReview inquiries={inquiries} supabase={supabase} />
